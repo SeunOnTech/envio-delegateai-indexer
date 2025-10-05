@@ -1,0 +1,72 @@
+type Delegation @entity {
+  id: ID! # delegationId
+  user: String!
+  agent: String!
+  maxTradeSize: BigInt!
+  dailyLimit: BigInt!
+  expiryTime: BigInt!
+  strategyType: String!
+  active: Boolean!
+  createdAt: BigInt!
+  revokedAt: BigInt
+  executions: [DelegationExecution!]! @derivedFrom(field: "delegation")
+  strategies: [Strategy!]! @derivedFrom(field: "delegation")
+  dailyResets: [DailyLimitReset!]! @derivedFrom(field: "delegation")
+  totalExecutions: Int!
+  totalVolume: BigInt!
+}
+
+type DelegationExecution @entity {
+  id: ID! # txHash-logIndex
+  delegation: Delegation!
+  delegationId: BigInt!
+  agent: String!
+  amount: BigInt!
+  action: String!
+  timestamp: BigInt!
+  blockNumber: BigInt!
+}
+
+type DailyLimitReset @entity {
+  id: ID! # txHash-logIndex
+  delegation: Delegation!
+  delegationId: BigInt!
+  newResetTime: BigInt!
+  timestamp: BigInt!
+  blockNumber: BigInt!
+}
+
+type Strategy @entity {
+  id: ID! # strategyId
+  delegation: Delegation!
+  delegationId: BigInt!
+  strategyId: BigInt!
+  agent: String!
+  tokenIn: String!
+  tokenOut: String!
+  amountIn: BigInt!
+  reasoning: String!
+  timestamp: BigInt!
+  blockNumber: BigInt!
+  txHash: String!
+}
+
+type StrategySimulation @entity {
+  id: ID! # txHash-logIndex
+  delegationId: BigInt!
+  tokenIn: String!
+  tokenOut: String!
+  amountIn: BigInt!
+  expectedOut: BigInt!
+  timestamp: BigInt!
+  blockNumber: BigInt!
+}
+
+type DelegationStats @entity {
+  id: ID! # "stats"
+  totalDelegations: Int!
+  activeDelegations: Int!
+  totalStrategiesExecuted: Int!
+  totalVolumeTraded: BigInt!
+  uniqueUsers: Int!
+}

@@ -1,0 +1,92 @@
+name: delegateai-monad
+description: DelegateAI indexer for Monad testnet
+networks:
+  - id: 41454
+    start_block: 0
+    contracts:
+      - name: DelegationManager
+        address:
+          - 0xfcb8D4e2378dE14069210F86B65865530D75786D
+        handler: ./src/EventHandlers.ts
+        events:
+          - event: "DelegationCreated(uint256 indexed delegationId, address indexed user, address indexed agent, uint256 maxTradeSize, uint256 dailyLimit, uint256 expiryTime, string strategyType)"
+          - event: "DelegationRevoked(uint256 indexed delegationId, address indexed user)"
+          - event: "DelegationExecuted(uint256 indexed delegationId, address indexed agent, uint256 amount, string action)"
+          - event: "DailyLimitReset(uint256 indexed delegationId, uint256 newResetTime)"
+      - name: StrategyExecutor
+        address:
+          - 0x51A0aF0810c0B2d8D910255743dee1C63C852C89
+        handler: ./src/EventHandlers.ts
+        events:
+          - event: "StrategyExecuted(uint256 indexed strategyId, uint256 indexed delegationId, address indexed agent, address tokenIn, address tokenOut, uint256 amountIn, string reasoning)"
+          - event: "StrategySimulated(uint256 indexed delegationId, address tokenIn, address tokenOut, uint256 amountIn, uint256 expectedOut)"
+
+# name: delegateai-indexer
+# description: Indexes DelegateAI contracts on Monad testnet
+# networks:
+#   - id: 10143
+#     name: monad-testnet
+#     rpc_url: https://testnet-rpc.monad.xyz
+#     start_block: 0
+#     contracts:
+#       - name: DelegationManager
+#         address: "0xfcb8D4e2378dE14069210F86B65865530D75786D"
+#         handler: src/EventHandlers.ts
+#         events:
+#           - event: "DelegationCreated(uint256 indexed delegationId, address indexed user, address indexed agent, uint256 maxTradeSize, uint256 dailyLimit, uint256 expiryTime, string strategyType)"
+#           - event: "DelegationRevoked(uint256 indexed delegationId, address indexed user)"
+#           - event: "DelegationExecuted(uint256 indexed delegationId, address indexed agent, uint256 amount, string action)"
+#           - event: "DailyLimitReset(uint256 indexed delegationId, uint256 newResetTime)"
+      
+#       - name: StrategyExecutor
+#         address: "0x51A0aF0810c0B2d8D910255743dee1C63C852C89"
+#         handler: src/EventHandlers.ts
+#         events:
+#           - event: "StrategyExecuted(uint256 indexed strategyId, uint256 indexed delegationId, address indexed agent, address tokenIn, address tokenOut, uint256 amountIn, string reasoning)"
+#           - event: "StrategySimulated(uint256 indexed delegationId, address tokenIn, address tokenOut, uint256 amountIn, uint256 expectedOut)"
+
+# type Delegation @entity {
+#   id: ID!
+#   delegationId: BigInt!
+#   user: String!
+#   agent: String!
+#   maxTradeSize: BigInt!
+#   dailyLimit: BigInt!
+#   expiryTime: BigInt!
+#   strategyType: String!
+#   active: Boolean!
+#   createdAt: BigInt!
+#   revokedAt: BigInt
+#   executions: [Execution!]! @derivedFrom(field: "delegation")
+# }
+
+# type Execution @entity {
+#   id: ID!
+#   delegation: Delegation!
+#   agent: String!
+#   amount: BigInt!
+#   action: String!
+#   timestamp: BigInt!
+# }
+
+# type Strategy @entity {
+#   id: ID!
+#   strategyId: BigInt!
+#   delegationId: BigInt!
+#   agent: String!
+#   tokenIn: String!
+#   tokenOut: String!
+#   amountIn: BigInt!
+#   reasoning: String!
+#   timestamp: BigInt!
+# }
+
+# type Simulation @entity {
+#   id: ID!
+#   delegationId: BigInt!
+#   tokenIn: String!
+#   tokenOut: String!
+#   amountIn: BigInt!
+#   expectedOut: BigInt!
+#   timestamp: BigInt!
+# }
